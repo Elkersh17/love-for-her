@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For My Darling 💜</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --purple:#5b2e8a;
+      --light:#f6e9ff;
+    }
+    *{box-sizing:border-box;font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial,sans-serif}
+    body,html{height:100%;margin:0}
+
+    /* initial container */
+    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fff,#f7f4ff);padding:40px}
+    .card{width:420px;max-width:94%;background:white;border-radius:18px;box-shadow:0 10px 30px rgba(60,20,80,0.12);padding:28px;text-align:center}
+    h1{margin:0 0 10px;font-weight:700;color:#2b0b3a}
+    p.lead{margin:0 0 20px;color:#444}
+
+    input[type="password"]{width:100%;padding:12px 14px;border-radius:12px;border:2px solid #eee;font-size:16px;outline:none}
+    button{margin-top:14px;padding:10px 14px;border-radius:12px;border:none;background:var(--purple);color:white;font-weight:600;cursor:pointer}
+    small.hint{display:block;margin-top:10px;color:#888}
+
+    /* full-screen reveal */
+    .scene{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#6a2fa1,#3b0b5a);color:white;padding:32px;flex-direction:column;transform:scale(0.98);opacity:0;pointer-events:none;transition:all .6s cubic-bezier(.2,.9,.2,1)}
+    .scene.show{transform:none;opacity:1;pointer-events:auto}
+
+    /* stars */
+    .stars{position:absolute;inset:0;overflow:hidden}
+    .stars::before,.stars::after{content:'';position:absolute;inset:0;background-repeat:repeat;opacity:.7}
+    .stars::before{background-image:radial-gradient(#fff 1px, transparent 1px);background-size:18px 18px;opacity:.35}
+    .stars::after{background-image:radial-gradient(#ffe6ff 0.6px, transparent 0.6px);background-size:45px 45px;opacity:.25}
+
+    /* moon */
+    .moon{width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 30% 25%, #fff8d6, #ffd;,#f0e0a0);position:relative;box-shadow:0 10px 40px rgba(0,0,0,0.25);margin-bottom:20px}
+    .moon::after{content:'';position:absolute;right:22px;bottom:18px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,0.06)}
+
+    /* hearts */
+    .hearts{position:absolute;inset:0;pointer-events:none}
+    .heart{position:absolute;width:28px;height:28px;transform:rotate(-45deg);top:50%;left:50%;opacity:0}
+    .heart:before,.heart:after{content:'';position:absolute;width:28px;height:28px;border-radius:50%;background:rgba(255,120,170,0.95)}
+    .heart:before{top:-14px}
+    .heart:after{left:14px}
+    @keyframes floatup{0%{transform:translate(-50%,20px) scale(.6) rotate(-45deg);opacity:0}10%{opacity:1}100%{transform:translate(-50%,-420px) scale(1.25) rotate(-45deg);opacity:0}}
+
+    /* message card */
+    .message{background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));backdrop-filter:blur(6px);padding:22px;border-radius:14px;max-width:720px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+    .message p{line-height:1.5;font-size:16px;color:#fff;margin:0}
+
+    /* small astronaut/rocket emojis */
+    .icons{margin-top:14px;font-size:30px;opacity:0.95}
+
+    /* responsive */
+    @media (max-width:520px){.moon{width:120px;height:120px}}
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="card">
+      <h1>welcome my darling</h1>
+      <p class="lead">i love you 💜</p>
+
+      <label for="code">ادخلي الكود هنا (code):</label>
+      <input id="code" type="password" placeholder="ادخلي الكود" autocomplete="off" />
+      <button id="check">Enter</button>
+      <small class="hint">Hint: رقم الكود محفوظ معاك ✨</small>
+
+      <p style="margin-top:12px;color:#aaa;font-size:13px">Made with love ❤️</p>
+    </div>
+  </div>
+
+  <!-- reveal scene -->
+  <div id="scene" class="scene" aria-hidden="true">
+    <div class="stars" aria-hidden="true"></div>
+
+    <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center">
+      <!-- moon SVG -->
+      <svg class="moon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="g1" cx="30%" cy="25%">
+            <stop offset="0%" stop-color="#fff8d6"/>
+            <stop offset="100%" stop-color="#e6d6ff"/>
+          </radialGradient>
+        </defs>
+        <circle cx="100" cy="100" r="100" fill="url(#g1)" />
+        <circle cx="135" cy="120" r="18" fill="rgba(0,0,0,0.05)" />
+        <circle cx="80" cy="65" r="12" fill="rgba(0,0,0,0.04)" />
+      </svg>
+
+      <div class="message">
+        <p>"i love u my nonty love u with every word with everyday i woke up love u moe mia moorrrr i just wanna make you happy and smile for moment if u ever felt lonely or sad or life was hard on you please come back here again i think that will remind u how much i love u how much i think of u and u aren't alone i'm always with u i will always be in ur heart i will be there for u when u need me the most khod bossaaaa keberaa"</p>
+        <div class="icons">🌙 ⭐ 🚀 👩‍🚀 💫</div>
+      </div>
+    </div>
+
+    <!-- floating hearts (generated by JS) -->
+    <div class="hearts" id="hearts"></div>
+  </div>
+
+  <script>
+    const CODE = '20352003'; // the secret code you gave
+    const input = document.getElementById('code');
+    const btn = document.getElementById('check');
+    const scene = document.getElementById('scene');
+    const heartsContainer = document.getElementById('hearts');
+
+    function showScene(){
+      scene.classList.add('show');
+      scene.setAttribute('aria-hidden','false');
+      createHearts(16);
+    }
+
+    function createHearts(n){
+      for(let i=0;i<n;i++){
+        const h = document.createElement('div');
+        h.className = 'heart';
+        // random position
+        h.style.left = Math.random()*100 + '%';
+        h.style.bottom = (Math.random()*10 - 5) + '%';
+        h.style.width = (12 + Math.random()*30) + 'px';
+        h.style.height = h.style.width;
+        const delay = (Math.random()*3).toFixed(2) + 's';
+        const dur = (4 + Math.random()*5).toFixed(2) + 's';
+        h.style.animation = `floatup ${dur} linear ${delay} forwards`;
+        heartsContainer.appendChild(h);
+      }
+    }
+
+    function checkCode(){
+      const val = input.value.trim();
+      if(val === CODE){
+        // reveal
+        showScene();
+      } else {
+        // small shake
+        input.animate([
+          {transform:'translateX(0)'},
+          {transform:'translateX(-8px)'},
+          {transform:'translateX(8px)'},
+          {transform:'translateX(0)'}
+        ],{duration:250});
+      }
+    }
+
+    btn.addEventListener('click',checkCode);
+    input.addEventListener('keydown',e=>{ if(e.key==='Enter') checkCode(); });
+
+    // optional: press the code automatically if user arrives with code in URL like ?code=20352003
+    (function(){
+      try{
+        const p = new URLSearchParams(location.search);
+        if(p.get('code')){
+          input.value = p.get('code');
+          if(input.value.trim()===CODE) showScene();
+        }
+      }catch(e){}
+    })();
+  </script>
+</body>
+</html>
